@@ -37,6 +37,7 @@ class Topology {
   Topology with_shard_added(ShardInfo shard,
                             std::vector<NodeInfo> new_nodes) const;
 
+  size_t serialization_size() const;
   void serialize(std::vector<std::byte>& out) const;
   static std::optional<Topology> deserialize(std::span<const std::byte>& in);
 
@@ -46,8 +47,8 @@ class Topology {
   uint64_t _version;
   std::vector<NodeInfo> nodes;
   std::vector<ShardInfo> shards;
-  std::vector<uint32_t> slotToShard;
   // below this line is not serialized
+  std::vector<uint32_t> slotToShard;
   std::unordered_map<uint64_t, size_t> nodeIndex;
   std::unordered_map<uint64_t, size_t> shardIndex;
 };
